@@ -1,0 +1,25 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+.vscode/
+.idea/
+.ruff_cache/
+.coverage
+.env
+.venv/
+*.log
+*.tmp
+
+# Large artifacts / data
+artifacts/**
+!artifacts/.gitkeep
+reports/**
+!reports/.gitkeep
+data/**
+*.parquet
+*.pq
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+

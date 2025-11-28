@@ -1,0 +1,41 @@
+project:
+  name: "psb_recsys"
+  seed: 42
+  timezone: "Europe/Moscow"
+
+data:
+  raw_root: "/content/drive/MyDrive/psb-data"  # обновите путь под свой Google Drive
+  partitions:
+    start: "2023-01-01"
+    end: "2023-03-31"
+  sample_fraction: 1.0           # можно переопределить в train.yaml
+  use_polars_scan: true          # переключение между lazy/ eager режимом
+  retail:
+    events_path: "{raw_root}/retail/events"
+    items_path: "{raw_root}/retail/items.pq"
+  payments:
+    events_path: "{raw_root}/payments/events"
+    receipts_path: "{raw_root}/payments/receipts"
+  marketplace:
+    events_path: "{raw_root}/marketplace/events"
+    items_path: "{raw_root}/marketplace/items.pq"
+  users_path: "{raw_root}/users.pq"
+  brands_path: "{raw_root}/brands.pq"
+
+features:
+  recency_windows_days: [7, 30, 90]
+  price_bucket_edges: [0, 500, 1500, 3000, 10000, 999999]
+  max_profile_age_days: 120
+
+evaluation:
+  k_values: [5, 10]
+  holdout_days: 7
+
+artifacts:
+  dir: "artifacts"
+  als_model_dir: "artifacts/als_model"
+  catboost_model_path: "artifacts/catboost_ranker.cbm"
+  user_profiles_path: "artifacts/user_profiles.parquet"
+  item_profiles_path: "artifacts/item_profiles.parquet"
+  reports_dir: "reports"
+

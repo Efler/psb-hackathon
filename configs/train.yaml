@@ -1,0 +1,57 @@
+base_config: "configs/base.yaml"
+
+data:
+  sample_fraction: 0.25
+  partitions:
+    start: "2023-04-01"
+    end: "2023-06-30"
+
+interaction_weights:
+  retail:
+    view: 0.2
+    add_to_cart: 1.0
+    order: 3.0
+  marketplace:
+    view: 0.1
+    click: 0.4
+    add_to_cart: 0.8
+  payments:
+    transaction: 5.0
+
+als:
+  factors: 128
+  regularization: 0.02
+  iterations: 20
+  alpha: 30.0
+  top_k_candidates: 100
+
+ranker:
+  target_positive_actions: ["order", "transaction"]
+  negative_sampling_ratio: 3.0
+  cat_features: ["region", "socdem_cluster", "item_category", "item_subcategory", "subdomain", "os"]
+  numerical_features:
+    - price
+    - count
+    - user_avg_ticket
+    - user_spend_7d
+    - user_spend_30d
+    - user_ctr_retail
+    - user_ctr_marketplace
+    - recency_hours
+    - als_score
+  model:
+    depth: 8
+    learning_rate: 0.08
+    l2_leaf_reg: 25.0
+    iterations: 1200
+    loss_function: YetiRankPairwise
+    eval_metric: NDCG
+
+evaluation:
+  k_values: [5, 10]
+  min_positive_per_user: 1
+
+outputs:
+  persist_candidate_matrix: true
+  persist_training_frame: false
+

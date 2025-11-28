@@ -1,0 +1,19 @@
+base_config: "configs/train.yaml"
+
+artifacts:
+  dir: "artifacts"
+  als_model_dir: "artifacts/als_model"
+  catboost_model_path: "artifacts/catboost_ranker.cbm"
+  user_profiles_path: "artifacts/user_profiles.parquet"
+  item_profiles_path: "artifacts/item_profiles.parquet"
+
+inference:
+  default_user_ids: [1001, 2042, 5019]
+  top_k: 5
+  explain_top_features: 6
+
+streamlit:
+  history_window_days: 30
+  max_recommendations: 5
+  display_feature_importance: true
+
